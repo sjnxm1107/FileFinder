@@ -16,3 +16,7 @@ build/
 .idea/
 Thumbs.db
 desktop.ini
+
+# Inno Setup 编译产物
+dist/
+_install.log

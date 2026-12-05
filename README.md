@@ -75,10 +75,14 @@
 
 ## 下载与使用
 
-到 [Releases](../../releases) 下载，两种都行：
+到 [Releases](../../releases) 下载，三种都行：
 
+- **`FileFinder-2.2.2-setup.exe`** —— 安装版：建开始菜单项和控制面板卸载项，推荐给一般用户
 - **`FileFinder-v2.2.2.exe`** —— 单文件，下载后直接双击运行，不用解压
 - **`FileFinder-v2.2.2-win64.zip`** —— 便携包，里面是同一个 exe，另加使用说明和 LICENSE
+
+安装版默认装到 `%LOCALAPPDATA%\Programs\FileFinder`，不弹 UAC，没有管理员权限也能装。
+卸载时会问一句要不要连索引数据一起删（默认保留）。
 
 运行前注意：
 
@@ -117,6 +121,31 @@ powershell -ExecutionPolicy Bypass -File 打包.ps1
 产物在 `dist\文件快找.exe`。脚本用 `--onefile --noconsole`，把 `web\` 一起塞进 exe，
 并写入 `版本信息.txt` 里的版本资源。
 
+## 打包安装程序
+
+装 [Inno Setup 6](https://jrsoftware.org/isdl.php) 后，在仓库根目录：
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\文件快找.iss
+```
+
+产物在 `dist\FileFinder-2.2.2-setup.exe`（约 18.7 MB）。脚本是 `installer\文件快找.iss`：
+
+- 默认装给当前用户（`%LOCALAPPDATA%\Programs\FileFinder`），**不弹 UAC**
+- 开始菜单建「文件快找」文件夹，含程序本体和卸载入口；桌面图标是可选任务
+- 注册标准卸载项，控制面板 / 设置里能看到「文件快找 2.2.2」
+- 卸载时问一句要不要连 `%LOCALAPPDATA%\FileFinder\` 的索引一起删，默认保留
+
+编译前要把简体中文语言文件放进 Inno 的 `Languages\` 目录（官方安装包只带英文等，
+中文要单独下）：
+
+```powershell
+$dir = "$env:LOCALAPPDATA\Programs\Inno Setup 6\Languages"
+Invoke-WebRequest "https://raw.githubusercontent.com/kira-96/Inno-Setup-Chinese-Simplified-Translation/main/ChineseSimplified.isl" -OutFile "$dir\ChineseSimplified.isl"
+```
+
+安装包里的 exe 取自 `dist\文件快找.exe`，所以要先跑一遍 `打包.ps1`。
+
 ## 目录结构
 
 ```
@@ -134,6 +163,8 @@ powershell -ExecutionPolicy Bypass -File 打包.ps1
 ├─ tools\
 │  ├─ make_icon.py      把任意一张图转成 icon.ico / favicon.ico
 │  └─ bench\            性能量具（常驻内存 / 检索耗时 / 重建峰值对比）
+├─ installer\
+│  └─ 文件快找.iss      Inno Setup 安装程序脚本（开始菜单 / 卸载项 / 中文向导）
 ├─ docs\
 │  ├─ 开发说明.md       详细的开发与窗口机制说明
 │  └─ 开发日志\         每个版本一篇：改了什么、为什么、前后数据
