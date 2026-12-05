@@ -1,0 +1,5 @@
+# 运行桌面版需要（server.py 本身只用标准库）
+pywebview>=5.0
+
+# 打包成单文件 exe 时需要
+pyinstaller>=6.0
