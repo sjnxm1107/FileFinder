@@ -75,7 +75,7 @@
 
 ## 下载与使用
 
-到 [Releases](../../releases) 下载 `文件快找-v2.2.2-win64.zip`，解压后双击 `文件快找.exe`。
+到 [Releases](../../releases) 下载 `FileFinder-v2.2.2-win64.zip`，解压后双击 `文件快找.exe`。
 
 - 需要 **Microsoft WebView2 Runtime**。Win11 和近两年的 Win10 自带；没有会弹提示并给微软官方下载页。
 - 首次启动会扫一遍索引（87 万条约一两分钟），之后启动直接读。
